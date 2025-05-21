@@ -64,7 +64,7 @@ Notificaciones de estado de reserva
 * Tipo: Web Application
 * URIs de redirección autorizados: `http://localhost:3000/api/auth/callback/google`
 * Guardar Client ID y Client Secret
-** GitHub OAuth **
+### GitHub OAuth 
 1. Configurar Aplicación en GitHub
 * Ir a GitHub.com → Settings → Developer Settings → OAuth Apps
 * Crear nueva aplicación OAuth
