@@ -6,6 +6,20 @@
 Con GitHub Actions podemos crear **workflows* que se ejecutan en eventos específicos. En este proyecto, utilizamos dos workflows, cada uno con una función particular. Estos se activan al realizar un **push** o un **pull request**.
 
 ### 1. CI.yml
+
+```mermaid
+graph TD
+    Start[Inicio del pipeline<br/>push / PR / dispatch]
+    
+    Start --> Lint[Lint]
+    Start --> Build[Build]
+    Start --> TypeCheck[TypeScript Check]
+
+    Lint -->|✔️ npm run lint| EndLint[✅ Finaliza Lint]
+    Build -->|✔️ npm run build| EndBuild[✅ Finaliza Build]
+    TypeCheck -->|✔️ tsc --noEmit| EndCheck[✅ Finaliza Type Check]
+```
+
 Este workflow se ejecuta automáticamente cuando:
 
 - Se hace push a la rama main o ramas que comienzan con feature/
@@ -25,6 +39,21 @@ Consta de tres jobs independientes:
 Cada job utiliza Node.js 20 y ejecuta los comandos correspondientes después de instalar las dependencias.
 
 ### 2. SAST Snyk Analysis
+
+```mermaid
+graph TD
+    A[Trigger: workflow_dispatch] --> B{Input: run_sast == true}
+    B -- Yes --> C[Job: sast-snyk]
+    
+    C --> D[Checkout code<br/>actions/checkout@v4]
+    D --> E[Setup Node.js v20<br/>actions/setup-node@v4]
+    E --> F[Install dependencies<br/>npm ci]
+    F --> G[Run Snyk scan<br/>snyk/actions/node@master]
+    G --> H[Generate HTML report<br/>snyk-to-html]
+    H --> I[Upload Snyk report<br/>actions/upload-artifact@v4]
+    
+    B -- No --> Z[⏹️ Job skipped]
+```
 Este workflow está enfocado en el análisis de seguridad del código:
 
 - Solo se ejecuta manualmente mediante workflow_dispatch.
