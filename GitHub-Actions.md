@@ -1,3 +1,5 @@
+![Devops](https://miro.medium.com/v2/resize:fit:4800/format:webp/1*nh_OKoFf6JynPmvOzpAzLQ.png)
+
 ## GitHub Actions
 **GitHub Actions** es una herramienta de GitHub que nos ayuda a automatixzar tareas relacionadas a nuestro repositorio.
 - **CI** Continuos Integration
