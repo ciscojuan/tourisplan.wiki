@@ -2,7 +2,8 @@
 **GitHub Actions** es una herramienta de GitHub que nos ayuda a automatixzar tareas relacionadas a nuestro repositorio.
 - **CI** Continuos Integration
 - **CD** Continuos Delivery
-**GitHub Actions** nos permite crear Workflows que serán ejecutados en eventos especificos. Para este proyecto utilizamos dos workflows cada uno para una funcion espesifica, estos se lanzaran cada que se haga un **PUSH** o un **Pull Request**
+
+Con GitHub Actions podemos crear **workflows* que se ejecutan en eventos específicos. En este proyecto, utilizamos dos workflows, cada uno con una función particular. Estos se activan al realizar un **push** o un **pull request**.
 
 ### 1. CI.yml
 Este workflow se ejecuta automáticamente cuando:
@@ -26,29 +27,34 @@ Cada job utiliza Node.js 20 y ejecuta los comandos correspondientes después de 
 ### 2. SAST Snyk Analysis
 Este workflow está enfocado en el análisis de seguridad del código:
 
-- Solo se ejecuta manualmente (workflow_dispatch)
+- Solo se ejecuta manualmente mediante workflow_dispatch.
 
-- Utiliza Snyk para detectar vulnerabilidades de seguridad en el código y dependencias
+- Utiliza Snyk para detectar vulnerabilidades en el código y sus dependencias.
 
-- Configura un umbral de severidad alto para los reportes
+- Establece un umbral de severidad alta para los reportes.
 
-- Genera un reporte HTML con los resultados
+- Genera un reporte en formato HTML con los resultados.
 
-- Sube el reporte como un artefacto para su posterior revisión
+- Sube el reporte como artefacto para su posterior revisión.
 
-Este workflow es especialmente útil para auditorías de seguridad antes de despliegues importantes o revisiones periódicas de seguridad.
+Este análisis es especialmente útil para auditorías de seguridad antes de despliegues importantes o revisiones periódicas.
+
 
 ## Reglas en las ramas:
-**S**e establecieron un conjunto de reglas que se aplicaron a las ramas para garantizar calidad y seguridad en el codigo. por ejemplo:
+*S**e establecieron un conjunto de reglas que se aplican a las ramas para garantizar la calidad y seguridad del código. Por ejemplo:
 
 **main**
-- No se puede realizar Push
-- Un usuario *no** puede Pull Request a esta. Se necesitan minimos dos Colaboadores que acepten el Pull Request para hacer Merge
-- No se puede realizar bypass para realizar un PR.
+- No se permite hacer push directo.
+- Un usuario no puede hacer un pull request directamente; se requieren al menos dos colaboradores que aprueben el pull request para hacer merge.
+- No se permite bypass para hacer un PR.
 
 **develop**
-- No se puede realizar Push
-- Para hacer merge en esta rama hay que crear un pull request desde otra rama
-- No se puede realizar bypass para realizar un PR.
+- No se permite hacer push directo.
+- Para hacer merge en esta rama, se debe crear un pull request desde otra rama.
+- No se permite bypass para hacer un PR.
+## GitHub Projects
 
+GitHub ofrece una herramienta de monitoreo de tareas llamada Project Board.
+A partir de esta herramienta, se pueden crear issues o spikes que se agregan al tablero.
 
+Con las columnas **To Do**, **In Progress** y **Done**, se gestiona el estado de cada tarea de manera clara y organizada.
