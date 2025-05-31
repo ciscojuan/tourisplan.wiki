@@ -137,15 +137,14 @@ erDiagram
 
 ```
 ### Estructura del Proyecto
-
-
-
-    tourisplan/
-    ├── src/
-    │   ├── app/                    # Rutas y páginas de la aplicación
-    │   ├── auth/                   # Configuración de autenticación
-    │   ├── components/             # Componentes reutilizables
-    │   ├── lib/                    # Utilidades y configuraciones
-    │   └── planes-turisticos/      # Lógica de planes turísticos
-    ├── prisma/                     # Esquema y migraciones de la base de datos
-    └── public/                     # Archivos estáticos
+```mermaid
+graph TD
+    A[tourisplan/] 
+    A --> B[src/]
+    B --> B1[app/ <br/>Rutas y páginas de la aplicación]
+    B --> B2[auth/ <br/>Configuración de autenticación]
+    B --> B3[components/ <br/>Componentes reutilizables]
+    B --> B4[lib/ <br/>Utilidades y configuraciones]
+    B --> B5[planes-turisticos/ <br/>Lógica de planes turísticos]
+    A --> C[prisma/ <br/>Esquema y migraciones de la base de datos]
+    A --> D[public/ <br/>Archivos estáticos]
