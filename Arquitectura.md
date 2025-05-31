@@ -136,3 +136,16 @@ erDiagram
     PlanTuristico ||--o{ Reserva : tiene
 
 ```
+### Estructura del Proyecto
+
+
+
+    tourisplan/
+    ├── src/
+    │   ├── app/                    # Rutas y páginas de la aplicación
+    │   ├── auth/                   # Configuración de autenticación
+    │   ├── components/             # Componentes reutilizables
+    │   ├── lib/                    # Utilidades y configuraciones
+    │   └── planes-turisticos/      # Lógica de planes turísticos
+    ├── prisma/                     # Esquema y migraciones de la base de datos
+    └── public/                     # Archivos estáticos
