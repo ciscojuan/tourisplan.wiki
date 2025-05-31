@@ -70,7 +70,7 @@ Este análisis es especialmente útil para auditorías de seguridad antes de des
 
 
 ## Reglas en las ramas:
-*S**e establecieron un conjunto de reglas que se aplican a las ramas para garantizar la calidad y seguridad del código. Por ejemplo:
+Se establecieron un conjunto de reglas que se aplican a las ramas para garantizar la calidad y seguridad del código. Por ejemplo:
 
 **main**
 - No se permite hacer push directo.
