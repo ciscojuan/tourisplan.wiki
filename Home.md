@@ -21,20 +21,6 @@ NextAuth.js: Sistema de autenticación
 OAuth Providers: Google y GitHub
 bcryptjs: Para encriptación de contraseñas
 
-### Estructura del Proyecto
-
-
-
-    tourisplan/
-    ├── src/
-    │   ├── app/                    # Rutas y páginas de la aplicación
-    │   ├── auth/                   # Configuración de autenticación
-    │   ├── components/             # Componentes reutilizables
-    │   ├── lib/                    # Utilidades y configuraciones
-    │   └── planes-turisticos/      # Lógica de planes turísticos
-    ├── prisma/                     # Esquema y migraciones de la base de datos
-    └── public/                     # Archivos estáticos
-
 ## Flujo de la Aplicación
 ### Autenticación
 Los usuarios pueden iniciar sesión usando:
